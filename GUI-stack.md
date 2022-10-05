@@ -39,7 +39,7 @@ env LDFLAGS="-fuse-ld=lld" \
 
 Install C64 tools:
 ```
-sudo pkg64c install sudo perl5
+sudo pkg64c install sudo perl5 pkgconf docbook gperf pkg
 ```
 
 Install A64 tools needed to build C64 GUI stack:
@@ -51,6 +51,6 @@ Install A64 tools needed to build C64 GUI stack:
 Build and install C64 GUI stack:
 ```
 cd /usr/cheribsd-ports/x11/morello-desktop 
-sudo make install
+sudo make install BATCH=YES
 ```
 
