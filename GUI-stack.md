@@ -37,6 +37,11 @@ env LDFLAGS="-fuse-ld=lld" \
     make install
 ```
 
+Install C64 tools:
+```
+sudo pkg64c install sudo perl5
+```
+
 Install A64 tools needed to build C64 GUI stack:
 ```
     sudo pkg64 install python3 cmake llvm m4 gdb-cheri gmake \
