@@ -39,7 +39,7 @@ env LDFLAGS="-fuse-ld=lld" \
 
 Install C64 tools:
 ```
-sudo pkg64c install sudo perl5 pkgconf docbook gperf pkg
+sudo pkg64c install sudo perl5 pkgconf docbook gperf pkg gmake
 ```
 
 Install A64 tools needed to build C64 GUI stack:
