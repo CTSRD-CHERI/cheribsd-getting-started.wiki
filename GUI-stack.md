@@ -15,7 +15,7 @@ WITHOUT_GNOME=yes
 CMAKE_PROGRAM_PATH=/usr/local64/bin
 DEFAULT_VERSIONS+=python=3.8
 DEFAULT_VERSIONS+=python3=3.8
-OPTIONS_UNSET=NLS
+OPTIONS_UNSET=DOCS NLS
 ```
 
 Clone cheribsd-ports twice: to /usr/cheribsd-ports and /usr/ports. First will be used to build C64 stack, second might be needed for A64 packages. Alternatively, you can install pre-built packages (or most of it) from CheriBSD package repositories.
