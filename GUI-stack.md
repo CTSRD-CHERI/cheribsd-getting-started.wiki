@@ -45,7 +45,7 @@ sudo pkg64c install sudo perl5 pkgconf docbook gperf pkg gmake
 Install A64 tools needed to build C64 GUI stack:
 ```
     sudo pkg64 install python3 cmake llvm m4 gdb-cheri gmake \
-               rust wasi-compiler-rt13 meson automake autoconf-switch-20220527 ninja
+               rust wasi-compiler-rt13 meson automake ninja
 ```
 
 Build and install C64 GUI stack:
