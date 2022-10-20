@@ -6,6 +6,10 @@ Morello is ACPI-based platform, but ACPI tables don't currently have any descrip
 
 Apply this patch before building your CheriBSD kernel: https://people.freebsd.org/~br/morello_dts.patch
 
+Apply this PR if you have latest EDK2 firmware: https://github.com/CTSRD-CHERI/cheribsd/pull/1519
+
+Note CheriBSD supports full-hd only. Your monitor must support Full-HD. 4K is also fine, in that case the monitor will be initialized for half resolution.
+
 # Userspace part
 
 In cheribsd we have two local base directories: /usr/local and /usr/local64 for purecap and hybrid applications respectively.
