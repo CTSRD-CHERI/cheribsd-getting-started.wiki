@@ -1,5 +1,13 @@
 # Instructions on how to build CHERI ABI GUI stack.
 
+# Kernel part
+
+Morello is ACPI-based platform, but ACPI tables dont currently have any description for graphics devices, so we are temporarily using FDT hardcoding a compatible FDT into kernel.
+
+Apply this patch before building your CheriBSD kernel: https://people.freebsd.org/~br/morello_dts.patch
+
+# Userspace part
+
 In cheribsd we have two local base directories: /usr/local and /usr/local64 for purecap and hybrid applications respectively.
 While the GUI stack is ported to purecap, the tools needed to build it are not fully ported.
 So building pure-capability GUI stack requires hybrid tools. Provide these environment variables for package system so it knows where to take tools for building. Add these to /etc/make.conf:
