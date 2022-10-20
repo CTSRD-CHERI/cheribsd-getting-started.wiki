@@ -2,7 +2,7 @@
 
 # Kernel part
 
-Morello is ACPI-based platform, but ACPI tables dont currently have any description for graphics devices, so we are temporarily using FDT hardcoding a compatible FDT into kernel.
+Morello is ACPI-based platform, but ACPI tables dont currently have any description for graphics devices, so we are temporarily using FDT hardcoding a compatible DTS (device-tree source file) into kernel.
 
 Apply this patch before building your CheriBSD kernel: https://people.freebsd.org/~br/morello_dts.patch
 
