@@ -50,7 +50,7 @@ Install A64 tools needed to build C64 GUI stack:
 
 Build and install C64 GUI stack:
 ```
-cd /usr/cheribsd-ports/x11/morello-desktop 
+cd /usr/cheribsd-ports/x11/cheri-desktop 
 sudo make install BATCH=YES
 ```
 
