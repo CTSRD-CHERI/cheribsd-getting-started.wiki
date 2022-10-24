@@ -28,7 +28,7 @@ DEFAULT_VERSIONS+=python3=3.8
 OPTIONS_UNSET=DOCS NLS
 ```
 
-Clone cheribsd-ports twice: to /usr/cheribsd-ports and /usr/ports. First will be used to build C64 stack, second might be needed for A64 packages. Alternatively, you can install pre-built packages (or most of it) from CheriBSD package repositories.
+Clone [cheribsd-ports](https://github.com/CTSRD-CHERI/cheribsd-ports) twice: to /usr/cheribsd-ports and /usr/ports. First will be used to build C64 stack, second might be needed for A64 packages. Alternatively, you can install pre-built packages (or most of it) from CheriBSD package repositories.
 
 To build C64 package, no additional environment variables are needed.
 To build A64 package, set these environment variables before running make:
