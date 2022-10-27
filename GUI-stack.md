@@ -56,7 +56,7 @@ Install A64 tools needed to build C64 GUI stack:
 ```
     sudo pkg64 install python3 cmake llvm llvm-base m4 gdb-cheri gmake \
                rust wasi-compiler-rt13 meson automake ninja git libxslt \
-               py38-mako libtool gettext-tools xdg-user-dirs
+               py38-mako libtool gettext-tools xdg-user-dirs desktop-file-utils
 ```
 
 Build and install C64 GUI stack:
