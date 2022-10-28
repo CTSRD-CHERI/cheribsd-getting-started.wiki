@@ -65,3 +65,38 @@ cd /usr/cheribsd-ports/x11/cheri-desktop
 sudo make install BATCH=YES
 ```
 
+## Run the desktop
+Set these env variables
+```
+setenv MOZ_ENABLE_WAYLAND 1
+setenv XDG_RUNTIME_DIR /tmp/wl
+setenv QT_QPA_PLATFORM wayland
+setenv KWIN_DRM_DEVICES /dev/dri/card1:/dev/dri/card0
+setenv QML_DISABLE_DISK_CACHE 1 #not sure if this is needed
+setenv EGL_PLATFORM wayland
+```
+
+### Extra env for debugging
+```
+setenv EGL_LOG_LEVEL debug
+setenv LIBGL_DEBUG verbose
+setenv MESA_DEBUG 1
+```
+
+# Run kwin.
+
+With this, you should see black screen:
+
+```
+mkdir -p /tmp/wl
+sudo chmod 0777 /dev/input/event*
+dbus-run-session kwin_wayland
+```
+
+At this point you can run some GUI apps from a separate ssh session. For example foot(1) terminal.
+
+# Run Plasma5
+
+```
+dbus-run-session plasmashell
+```
