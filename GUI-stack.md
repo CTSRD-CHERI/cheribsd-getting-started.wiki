@@ -95,6 +95,14 @@ dbus-run-session kwin_wayland
 
 At this point you can run some GUI apps from a separate ssh session. For example foot(1) terminal.
 
+Also ensure that your renderer is panfrost (in standard output):
+```
+OpenGL vendor string:                   Panfrost
+OpenGL renderer string:                 Mali-G76 (Panfrost)
+OpenGL version string:                  3.1 (Core Profile) Mesa 21.3.8
+OpenGL shading language version string: 1.40
+```
+
 # Run Plasma5
 
 ```
