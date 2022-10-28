@@ -95,7 +95,7 @@ dbus-run-session kwin_wayland
 
 At this point you can run some GUI apps from a separate ssh session. For example foot(1) terminal.
 
-Also ensure that your renderer is panfrost (see startup messages from kwin_wayland in standard output):
+Also ensure that your renderer is panfrost (see startup messages of kwin_wayland in standard output):
 ```
 OpenGL vendor string:                   Panfrost
 OpenGL renderer string:                 Mali-G76 (Panfrost)
