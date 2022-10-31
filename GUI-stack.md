@@ -2,13 +2,26 @@
 
 # Kernel part
 
+Use the `dev` CheriBSD branch.
+
 Morello is ACPI-based platform, but ACPI tables don't currently have any description for graphics devices, so we are temporarily using FDT hardcoding a compatible DTS (device-tree source file) into kernel.
 
-Apply this patch before building your CheriBSD kernel: https://people.freebsd.org/~br/morello_dts.patch
+Apply these patches before building your CheriBSD kernel, if they are not merged to dev yet:
+* https://people.freebsd.org/~br/morello_dts.patch
+* https://github.com/CTSRD-CHERI/cheribsd/pull/1533
 
 Note CheriBSD supports full-hd only. Your monitor must support Full-HD. 4K is also fine, in that case the monitor will be initialized for half resolution.
 
 # Userspace part
+
+## Installing using a package manager
+
+Run:
+```
+pkg64c install cheri-desktop
+```
+
+## Building
 
 In cheribsd we have two local base directories: /usr/local and /usr/local64 for purecap and hybrid applications respectively.
 While the GUI stack is ported to purecap, the tools needed to build it are not fully ported.
@@ -83,7 +96,7 @@ setenv LIBGL_DEBUG verbose
 setenv MESA_DEBUG 1
 ```
 
-# Run kwin.
+## Run kwin
 
 With this, you should see black screen:
 
@@ -103,13 +116,13 @@ OpenGL version string:                  3.1 (Core Profile) Mesa 21.3.8
 OpenGL shading language version string: 1.40
 ```
 
-# Run Plasma5
+## Run Plasma5
 
 ```
 dbus-run-session plasmashell
 ```
 
-# Font configuration for foot
+## Font configuration for foot
 
 If your font looks weird in foot, try to add the following lines to `~/.config/foot/foot.ini`:
 ```
