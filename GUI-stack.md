@@ -108,3 +108,10 @@ OpenGL shading language version string: 1.40
 ```
 dbus-run-session plasmashell
 ```
+
+# Font configuration for foot
+
+If your font looks weird in foot, try to add the following lines to `~/.config/foot/foot.ini`:
+```
+font=monospace:size=10:weight=bold
+```
