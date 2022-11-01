@@ -6,11 +6,13 @@ Use the `dev` CheriBSD branch.
 
 Morello is ACPI-based platform, but ACPI tables don't currently have any description for graphics devices, so we are temporarily using FDT hardcoding a compatible DTS (device-tree source file) into kernel.
 
-Apply these patches before building your CheriBSD kernel, if they are not merged to dev yet:
+Apply the DTS patch before building your CheriBSD kernel:
 * https://people.freebsd.org/~br/morello_dts.patch
-* https://github.com/CTSRD-CHERI/cheribsd/pull/1533
 
-Note CheriBSD supports full-hd only. Your monitor must support Full-HD. 4K is also fine, in that case the monitor will be initialized for half resolution.
+If you have weird/old/non-Full-HD monitor, apply SCMI support:
+* https://github.com/CTSRD-CHERI/cheribsd/pull/1534
+
+Note Morello supports full-hd only (this is due to HDMI controller limitations). Your monitor have to support Full-HD or lower. 4K is also fine, in that case the monitor will be initialized for half resolution.
 
 # Userspace part
 
