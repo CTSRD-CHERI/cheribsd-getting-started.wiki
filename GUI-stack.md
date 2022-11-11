@@ -4,10 +4,13 @@
 
 Use the `dev` CheriBSD branch.
 
-Morello is ACPI-based platform, but ACPI tables don't currently have any description for graphics devices, so we are temporarily using FDT hardcoding a compatible DTS (device-tree source file) into kernel.
+Morello is ACPI-based platform, but ACPI tables don't currently have any description for graphics devices, so we are temporarily overriding it with an FDT by putting the following in /boot/loader.conf:
 
-Apply the DTS patch before building your CheriBSD kernel:
-* https://people.freebsd.org/~br/morello_dts.patch
+```
+dtb_load="YES"
+dtb_type="dtb"
+dtb_name="/boot/dtb/arm/morello-soc.dtb"
+```
 
 If you have weird/old/non-Full-HD monitor, apply SCMI support:
 * https://github.com/CTSRD-CHERI/cheribsd/pull/1534
