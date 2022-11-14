@@ -90,7 +90,7 @@ setenv MOZ_ENABLE_WAYLAND 1
 setenv XDG_RUNTIME_DIR /tmp/wl
 setenv QT_QPA_PLATFORM wayland
 setenv KWIN_DRM_DEVICES /dev/dri/card1:/dev/dri/card0
-setenv QML_DISABLE_DISK_CACHE 1 #not sure if this is needed
+setenv QML_DISABLE_DISK_CACHE 1 # QML disk caching is currently broken
 setenv EGL_PLATFORM wayland
 ```
 
