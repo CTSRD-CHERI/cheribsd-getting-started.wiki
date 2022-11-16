@@ -109,7 +109,7 @@ dbus_enable="YES"
 ```
 run
 ```
-/usr/local/etc/rc.d/dbus restart
+sudo /usr/local/etc/rc.d/dbus restart
 ```
 
 ## Run kwin
