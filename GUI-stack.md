@@ -101,6 +101,17 @@ setenv LIBGL_DEBUG verbose
 setenv MESA_DEBUG 1
 ```
 
+## Ensure dbus is started
+
+Add this to your /etc/rc.conf
+```
+dbus_enable="YES"
+```
+run
+```
+/usr/local/etc/rc.d/dbus restart
+```
+
 ## Run kwin
 
 With this, you should see black screen:
