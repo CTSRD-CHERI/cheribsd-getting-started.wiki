@@ -144,5 +144,4 @@ $ dolphin
 $ okular
 $ kate
 $ konsole
-$ foot
 ```
