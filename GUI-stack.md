@@ -133,3 +133,15 @@ If your font looks weird in foot, try to add the following lines to `~/.config/f
 ```
 font=monospace:size=10:weight=bold
 ```
+
+## Example apps to try out.
+
+These could be run from a separate ssh session or in the Konsole/Foot terminals
+```
+$ foot
+$ dolphin
+$ okular
+$ kate
+$ konsole
+$ foot
+```
