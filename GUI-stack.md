@@ -136,7 +136,7 @@ font=monospace:size=10:weight=bold
 
 ## Example apps to try out.
 
-These could be run from a separate ssh session to the Morello box, or in the Konsole/Foot terminals. Ensure environment variables listed above are set.
+These could be run from a separate ssh session to the Morello box, or in the Konsole/Foot terminals. Ensure environment variables listed above are set if you run them from an ssh-session.
 
 ```
 $ foot
