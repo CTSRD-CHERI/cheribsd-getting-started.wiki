@@ -24,13 +24,21 @@ Note Morello supports full-hd only (this is due to HDMI controller limitations).
 Run:
 ```
 pkg64c install cheri-desktop
+pkg64 install cheri-desktop-hybrid-extras
 ```
 
-## Building
+## Running
 
-In cheribsd we have two local base directories: /usr/local and /usr/local64 for purecap and hybrid applications respectively.
+If you reboot, SDDM should automatically start and let you log in. To run manually from a command line, use:
+```
+dbus-run-session startplasma-wayland
+```
+
+## Building from source
+
+In CheriBSD we have two local base directories: /usr/local and /usr/local64 for purecap and hybrid applications respectively.
 While the GUI stack is ported to purecap, the tools needed to build it are not fully ported.
-So building pure-capability GUI stack requires hybrid tools. Provide these environment variables for package system so it knows where to take tools for building. Add these to /etc/make.conf:
+So building the pure-capability GUI stack requires hybrid tools. Provide these environment variables for the package system so it knows where to find the tools for building. Add these to /etc/make.conf:
 
 ```
 AUTOCONF_CMD=/usr/local64/bin/autoconf
@@ -46,10 +54,10 @@ DEFAULT_VERSIONS+=python3=3.8
 OPTIONS_UNSET=DOCS NLS
 ```
 
-Clone [cheribsd-ports](https://github.com/CTSRD-CHERI/cheribsd-ports) twice: to /usr/cheribsd-ports and /usr/ports. First will be used to build C64 stack, second might be needed for A64 packages. Alternatively, you can install pre-built A64 packages (or most of it) from CheriBSD package repositories.
+Clone [cheribsd-ports](https://github.com/CTSRD-CHERI/cheribsd-ports) twice: to /usr/cheribsd-ports and /usr/ports; the first will be used to build purecap packages, and the second for hybrid packages. Alternatively, you can install pre-built hybrid packages from the CheriBSD package repositories.
 
-To build C64 package, no additional environment variables are needed.
-To build A64 package, set these environment variables before running make:
+To build purecap packages, no additional environment variables are needed.
+To build hybrid packages, set these environment variables before running make:
 ```
 env LDFLAGS="-fuse-ld=lld" \
     M4=/usr/local64/bin/gm4 \
@@ -65,23 +73,31 @@ env LDFLAGS="-fuse-ld=lld" \
     make install
 ```
 
-Install C64 tools:
+Install purecap tools:
 ```
 sudo pkg64c install sudo perl5 pkgconf docbook gperf pkg gmake
 ```
 
-Install A64 tools needed to build C64 GUI stack:
+Install the hybrid tools needed to build the purecap GUI packages:
 ```
     sudo pkg64 install python3 cmake llvm llvm-base m4 gdb-cheri gmake \
                rust wasi-compiler-rt13 meson automake ninja git libxslt \
                py38-mako libtool gettext-tools xdg-user-dirs desktop-file-utils
 ```
 
-Build and install C64 GUI stack:
+Build and install the purecap GUI packages:
 ```
 cd /usr/cheribsd-ports/x11/cheri-desktop 
 sudo make install BATCH=YES
 ```
+
+Build and install the hybrid GUI packages:
+```
+cd /usr/ports/x11/cheri-desktop-hybrid-extras
+sudo make install BATCH=YES
+```
+
+# Obsolete instructions
 
 ## Run the desktop
 Set these env variables
